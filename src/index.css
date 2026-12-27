@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Instrument Sans", sans-serif;
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --color-ink: #0d0c14;
+    --color-panel: #16141f;
+    --color-violet: #8b5cf6;
+    --color-electric: #5b7cfa;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem
+}
+
+body {
+    background: var(--color-ink);
+    color: #eceaf6;
+    font-family: var(--font-sans);
+    overflow-x: hidden
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    letter-spacing: -.02em
+}
+
+:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px
+}
+
+@layer components {
+    .glass {
+        background: rgb(255 255 255/.04);
+        border: 1px solid rgb(255 255 255/.09);
+        backdrop-filter: blur(14px);
+        border-radius: 1.25rem
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        border-radius: 999px;
+        padding: .75rem 1.4rem;
+        font-weight: 600;
+        transition: .25s
+    }
+
+    .btn:hover {
+        transform: translateY(-2px)
+    }
+
+    .primary {
+        background: linear-gradient(100deg, #7c3aed, #4f6ef7);
+        color: #fff;
+        box-shadow: 0 8px 32px rgb(124 58 237/.35)
+    }
+
+    .ghost {
+        border: 1px solid rgb(255 255 255/.18)
+    }
+
+    .field {
+        width: 100%;
+        border-radius: .75rem;
+        background: #0d0c14;
+        border: 1px solid rgb(255 255 255/.14);
+        padding: .8rem 1rem
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+}
