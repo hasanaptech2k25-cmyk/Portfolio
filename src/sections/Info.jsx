@@ -39,8 +39,17 @@ export const Services = () => (
   <Section id="services" title="Services" intro="Pick what you need, or describe the problem and I'll suggest an approach.">
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {services.map(([Icon, title, text], i) => (
-        <article key={title} className={`glass p-6 transition hover:-translate-y-1 hover:border-violet/60 ${i === 0 ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
-          <Icon className="text-violet" /><h3 className="mt-4 text-lg font-bold">{title}</h3><p className="mt-2 text-white/60">{text}</p>
+        <article key={title} className={`glass text-center p-6 transition hover:-translate-y-1 hover:border-violet/60 ${i === 0 ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
+          <div className="flex justify-center items-center gap-3">
+            {(Array.isArray(Icon) ? Icon : [Icon]).map((Item, index) => (
+              <>
+                {index > 0 && <span className="text-white/100">&</span>}
+                <Item key={index} className="text-violet" size={28} />
+              </>
+            ))}
+          </div>
+          <h3 className="mt-4 text-lg font-bold">{title}</h3>
+          <p className="mt-2 text-white/60">{text}</p>
         </article>
       ))}
     </div>
