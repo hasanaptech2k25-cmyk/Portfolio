@@ -9,8 +9,8 @@ export const About = () => (
         <p>I'm {site.name}, a web developer who enjoys turning ideas into websites that are clear, quick and pleasant to use.</p>
         <p>I like the point where design meets code: getting details right so a page feels effortless to its visitors.</p>
         <div className="flex flex-wrap gap-3">
-          <a href={site.cv} target="_blank" rel="noreferrer" className="btn primary">View CV</a>
-          <a href={site.cvWord} download className="btn ghost"><Download size={18} />Download Word</a>
+          <a href={`${import.meta.env.BASE_URL}Hasankhan.pdf`} target="_blank" rel="noopener noreferrer" className="btn primary">View CV</a>
+          <a href={`${import.meta.env.BASE_URL}Hasankhan.docx`} download="Hasankhan.docx" className="btn ghost"><Download size={18} />Download Word</a>
         </div>
       </div>
       <div className="glass p-7">

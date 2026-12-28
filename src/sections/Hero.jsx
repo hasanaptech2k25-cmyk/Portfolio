@@ -18,7 +18,7 @@ export default function Hero() {
         <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }}
           className="mx-auto aspect-[4/5] w-full max-w-sm rounded-t-full rounded-b-3xl bg-gradient-to-b from-violet to-electric/20 p-px shadow-[0_0_80px_rgb(139_92_246/.3)]">
           <div className="grid h-full place-items-center overflow-hidden rounded-t-full rounded-b-3xl bg-panel">
-            {site.photo ? <img src={site.photo} alt={site.name} className="h-full w-full object-cover" />
+            {site.photo ? <img src={`${import.meta.env.BASE_URL}myself.jpeg`} alt={site.name} className="h-full w-full object-cover" />
               : <div className="text-center text-white/45"><User size={72} className="mx-auto" /><p>Your photo here</p></div>}
           </div>
         </motion.div>
